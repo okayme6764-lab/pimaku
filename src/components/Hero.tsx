@@ -1,0 +1,103 @@
+import { ArrowRight } from 'lucide-react';
+import { CATEGORIES, HERO_BANNER_IMAGE } from '../data/products';
+import type { CategoryId } from '../types';
+import { GCV_USD_PER_PI, formatUsd } from '../utils/gcv';
+
+interface HeroProps {
+  totalProducts: number;
+  selectedCategory: CategoryId;
+  onSelectCategory: (category: CategoryId) => void;
+  onExploreCatalog: () => void;
+  onOpenDashboard: () => void;
+}
+
+export function Hero({
+  totalProducts,
+  selectedCategory,
+  onSelectCategory,
+  onExploreCatalog,
+  onOpenDashboard,
+}: HeroProps) {
+  return (
+    <section id="top" className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {/* Desktop left category menu (Jumia / Kilimall style) */}
+        <aside
+          aria-label="Quick categories"
+          className="hidden rounded-xl border border-[#E4DDEF] bg-white p-2 lg:col-span-3 lg:flex lg:flex-col"
+        >
+          <p className="px-3 pb-1.5 pt-1 text-xs font-semibold text-[#593B8B]">
+            Shop by Category
+          </p>
+          <div className="flex flex-col gap-0.5">
+            {CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectCategory(cat.id);
+                    onExploreCatalog();
+                  }}
+                  className={`flex h-9 items-center justify-between rounded-lg px-3 text-left text-sm transition-colors ${
+                    active
+                      ? 'bg-[#EFEAF6] font-semibold text-[#3F236B]'
+                      : 'text-[#3C334D] hover:bg-[#F5F2F9] hover:text-[#3F236B]'
+                  }`}
+                >
+                  <span className="truncate">{cat.label}</span>
+                  <ArrowRight className="h-3.5 w-3.5 opacity-45 shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* Compact Pi Purple & Gold Banner */}
+        <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#3F236B] via-[#593B8B] to-[#6E459F] text-white lg:col-span-9">
+          <div className="grid h-full grid-cols-1 items-center sm:grid-cols-12">
+            <div className="relative z-10 flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
+              <p className="text-xs font-semibold tracking-[0.04em] text-[#F4A623]">
+                GCV Benchmark · 1 π = {formatUsd(GCV_USD_PER_PI)}
+              </p>
+              <h1 className="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
+                Shop {totalProducts}+ products easily with Pi.
+              </h1>
+              <p className="mt-2 max-w-md text-sm text-white/85">
+                Pick what you want, add to cart, and pay smoothly in Pi. Free global
+                shipping on orders over $500.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onExploreCatalog}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#F4A623] px-5 text-sm font-semibold text-[#2B154C] whitespace-nowrap shrink-0 transition-colors hover:bg-[#E09112]"
+                >
+                  Shop Now
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenDashboard}
+                  className="inline-flex h-10 items-center rounded-lg bg-white/15 px-4 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-white/25"
+                >
+                  My Dashboard
+                </button>
+              </div>
+            </div>
+
+            <div className="hidden h-full sm:col-span-5 sm:block">
+              <img
+                src={HERO_BANNER_IMAGE}
+                alt="Curated home appliances, electronics, watch, and headphones"
+                loading="eager"
+                className="h-full min-h-[240px] w-full object-cover object-right opacity-95"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PI MARKETPLACE",
+  "description": "Shop everyday products accepting Pi cryptocurrency priced at GCV (1 Pi = $314,159) with a built-in user dashboard and Pi wallet checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
