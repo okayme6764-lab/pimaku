@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project from /pimaku/, not the domain root.
+    // Relative asset URLs also keep the build working on custom/root domains.
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
