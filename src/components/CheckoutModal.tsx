@@ -20,6 +20,7 @@ import {
   type CheckoutFormValues,
   type CheckoutValidationErrors,
 } from '../utils/gcv';
+import { PiLogo } from './PiLogo';
 
 interface CheckoutModalProps {
   open: boolean;
@@ -201,12 +202,15 @@ export function CheckoutModal({
     >
       <div className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between bg-[#4B2D7A] px-6 py-4 text-white">
-          <h2 id="checkout-title" className="font-display text-lg font-bold">
-            {activePendingOrder
-              ? activePendingOrder.status === 'paid'
-                ? 'Order Confirmed'
-                : 'Complete Your Pi Payment'
-              : 'Pi Checkout'}
+          <h2 id="checkout-title" className="inline-flex items-center gap-2.5 font-display text-lg font-bold">
+            <PiLogo size={26} variant="gold" />
+            <span>
+              {activePendingOrder
+                ? activePendingOrder.status === 'paid'
+                  ? 'Order Confirmed'
+                  : 'Complete Your Pi Payment'
+                : 'Pi Checkout'}
+            </span>
           </h2>
           <button
             type="button"
@@ -475,7 +479,7 @@ export function CheckoutModal({
                 disabled={totals.items.length === 0}
                 className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F4A623] text-sm font-bold text-[#2B154C] transition-colors hover:bg-[#E09112] disabled:opacity-50"
               >
-                <ExternalLink className="h-4 w-4" />
+                <PiLogo size={20} variant="purple" />
                 Pay with Pi
               </button>
             </div>

@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { CATEGORIES, HERO_BANNER_IMAGE } from '../data/products';
 import type { CategoryId } from '../types';
 import { GCV_USD_PER_PI, formatUsd } from '../utils/gcv';
+import { PiLogo } from './PiLogo';
 
 interface HeroProps {
   totalProducts: number;
@@ -58,8 +59,9 @@ export function Hero({
         <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#3F236B] via-[#593B8B] to-[#6E459F] text-white lg:col-span-9">
           <div className="grid h-full grid-cols-1 items-center sm:grid-cols-12">
             <div className="relative z-10 flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
-              <p className="text-xs font-semibold tracking-[0.04em] text-[#F4A623]">
-                GCV Benchmark · 1 π = {formatUsd(GCV_USD_PER_PI)}
+              <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#F4A623]">
+                <PiLogo size={20} variant="gold" />
+                <span>GCV Benchmark · 1 π = {formatUsd(GCV_USD_PER_PI)}</span>
               </p>
               <h1 className="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
                 Shop {totalProducts}+ products easily with Pi.

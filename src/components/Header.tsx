@@ -1,5 +1,6 @@
 import { Search, ShoppingCart, User, X } from 'lucide-react';
 import type { AppView } from '../types';
+import { PiLogo } from './PiLogo';
 
 interface HeaderProps {
   activeView: AppView;
@@ -32,9 +33,7 @@ export function Header({
           onClick={() => onNavigate('storefront', 'top')}
           className="flex items-center gap-2 font-display text-base font-bold tracking-[0.02em] text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 sm:text-lg sm:tracking-[0.03em]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F4A623] font-display text-base font-bold text-[#2D174E] sm:h-8 sm:w-8 sm:text-lg">
-            π
-          </span>
+          <PiLogo size={34} variant="gold" />
           <span>PI MARKETPLACE</span>
         </button>
 

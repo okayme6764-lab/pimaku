@@ -23,6 +23,7 @@ import {
   usdToPi,
 } from '../utils/gcv';
 import { ProductVisual } from './ProductVisual';
+import { PiLogo } from './PiLogo';
 
 interface DashboardViewProps {
   activeTab: DashboardTab;
@@ -306,8 +307,9 @@ export function DashboardView({
         </button>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-2xl font-bold sm:text-3xl">
-              My Dashboard
+            <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold sm:text-3xl">
+              <PiLogo size={32} variant="gold" />
+              <span>My Dashboard</span>
             </h1>
             <p className="mt-1 text-sm text-white/80">
               {profile.fullName} · {profile.tier}

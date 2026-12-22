@@ -1,4 +1,5 @@
 import { GCV_USD_PER_PI, formatUsd } from '../utils/gcv';
+import { PiLogo } from './PiLogo';
 
 interface HowPiPaysSectionProps {
   onOpenDashboard: () => void;
@@ -30,8 +31,9 @@ export function HowPiPaysSection({ onOpenDashboard }: HowPiPaysSectionProps) {
     >
       <div className="rounded-xl border border-[#E4DDEF] bg-white p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-display text-lg font-bold text-[#1A1426]">
-            How Shopping with Pi Works
+          <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[#1A1426]">
+            <PiLogo size={24} variant="purple" />
+            <span>How Shopping with Pi Works</span>
           </h2>
           <button
             type="button"

@@ -1,4 +1,5 @@
 import type { AppView } from '../types';
+import { PiLogo } from './PiLogo';
 
 interface FooterProps {
   onNavigate: (view: AppView, sectionId?: string) => void;
@@ -11,9 +12,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="flex items-center gap-2 font-display text-base font-bold tracking-[0.04em]">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-[#F4A623] text-sm font-bold text-[#2B154C]">
-                π
-              </span>
+              <PiLogo size={26} variant="gold" />
               PI MARKETPLACE
             </p>
             <p className="mt-1.5 text-xs text-white/75">

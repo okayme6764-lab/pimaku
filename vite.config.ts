@@ -27,6 +27,37 @@ export default defineConfig(() => {
           }
         },
       },
+      // Copies a manually uploaded root-level pwp.html into dist/ on build
+      // and serves it directly in dev when present.
+      {
+        name: 'copy-root-pwp-html',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const urlPath = (req.url ?? '').split('?')[0];
+            if (urlPath !== '/pwp.html') {
+              next();
+              return;
+            }
+            const rootPwp = path.resolve(__dirname, 'pwp.html');
+            if (!fs.existsSync(rootPwp)) {
+              next();
+              return;
+            }
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            fs.createReadStream(rootPwp).pipe(res);
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const rootPwp = path.resolve(__dirname, 'pwp.html');
+          if (fs.existsSync(distDir) && fs.existsSync(rootPwp)) {
+            fs.copyFileSync(rootPwp, path.resolve(distDir, 'pwp.html'));
+          }
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
