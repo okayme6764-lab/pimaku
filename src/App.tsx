@@ -44,12 +44,8 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
 
   const [cart, setCart] = useLocalStorage<CartItem[]>('pm_cart_v1', []);
-  const [wishlistIds, setWishlistIds] = useLocalStorage<string[]>('pm_wishlist_v1', [
-    'el-01',
-    'mb-01',
-    'wt-01',
-  ]);
-  const [orders, setOrders] = useLocalStorage<Order[]>('pm_orders_v1', INITIAL_ORDERS);
+  const [wishlistIds, setWishlistIds] = useLocalStorage<string[]>('pm_wishlist_v2', []);
+  const [orders, setOrders] = useLocalStorage<Order[]>('pm_orders_v2', INITIAL_ORDERS);
   const [addresses, setAddresses] = useLocalStorage<ShippingAddress[]>(
     'pm_addresses_v2',
     INITIAL_ADDRESSES,

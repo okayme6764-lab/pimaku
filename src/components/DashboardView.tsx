@@ -424,7 +424,9 @@ export function DashboardView({
 
           {visibleOrders.length === 0 ? (
             <p className="py-12 text-center text-sm text-[#5E5470]">
-              No orders match this status.
+              {orders.length === 0
+                ? 'No orders yet. Start adding items from the marketplace.'
+                : 'No orders match this status.'}
             </p>
           ) : (
             <div>{visibleOrders.map(renderOrderRow)}</div>

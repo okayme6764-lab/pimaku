@@ -1,5 +1,4 @@
 import type { CategoryMeta, Order, Product, ShippingAddress, UserProfile } from '../types';
-import { GCV_USD_PER_PI, usdToPi } from '../utils/gcv';
 import { EXTENDED_PRODUCTS } from './extendedCatalog';
 import { MEDIA } from './media';
 import { withSameProductGallery } from './sameProductGallery';
@@ -1635,85 +1634,4 @@ export const INITIAL_USER_PROFILE: UserProfile = {
 
 export const INITIAL_ADDRESSES: ShippingAddress[] = [];
 
-export const INITIAL_ORDERS: Order[] = [
-  {
-    id: 'PM-2026-1039-482',
-    createdAt: '2026-12-18T10:24:00.000Z',
-    status: 'delivered',
-    items: [
-      {
-        productId: 'wt-01',
-        sku: 'PM-WT-301',
-        title: 'Apple Watch Ultra 3 Titanium',
-        vendor: 'Apple Store',
-        variant: 'Titanium / Trail Loop',
-        quantity: 1,
-        unitUsd: 799,
-        unitPi: usdToPi(799),
-      },
-    ],
-    subtotalUsd: 799,
-    subtotalPi: usdToPi(799),
-    shippingUsd: 0,
-    shippingPi: 0,
-    totalUsd: 799,
-    totalPi: usdToPi(799),
-    gcvRate: GCV_USD_PER_PI,
-    shippingAddress: {
-      fullName: 'Michael Pioneer',
-      email: 'pioneer@pimarketplace.example',
-      phone: '+254 700 123 456',
-      street: '14 Riverside Drive, Suite 4B',
-      city: 'Nairobi',
-      postalCode: '00100',
-      country: 'Kenya',
-    },
-    paymentUrl: `pwp.html?orderId=PM-2026-1039-482&amount=${usdToPi(799).toFixed(7)}&usd=799.00&gcv=${GCV_USD_PER_PI}&currency=PI&merchant=PI+MARKETPLACE`,
-    transactionRef: 'PI-TX-88419F2C',
-  },
-  {
-    id: 'PM-2026-1040-715',
-    createdAt: '2026-12-20T15:10:00.000Z',
-    status: 'processing',
-    items: [
-      {
-        productId: 'el-01',
-        sku: 'PM-PH-101',
-        title: 'iPhone 18 Pro Max 512GB',
-        vendor: 'Apple Store',
-        variant: 'Natural Titanium 512GB',
-        quantity: 1,
-        unitUsd: 1499,
-        unitPi: usdToPi(1499),
-      },
-      {
-        productId: 'au-01',
-        sku: 'PM-AU-201',
-        title: 'AirPods Pro 3 Wireless Earbuds',
-        vendor: 'Apple Store',
-        variant: 'Pure White (USB-C Case)',
-        quantity: 1,
-        unitUsd: 279,
-        unitPi: usdToPi(279),
-      },
-    ],
-    subtotalUsd: 1778,
-    subtotalPi: usdToPi(1778),
-    shippingUsd: 0,
-    shippingPi: 0,
-    totalUsd: 1778,
-    totalPi: usdToPi(1778),
-    gcvRate: GCV_USD_PER_PI,
-    shippingAddress: {
-      fullName: 'Michael Pioneer',
-      email: 'pioneer@pimarketplace.example',
-      phone: '+254 700 123 456',
-      street: '14 Riverside Drive, Suite 4B',
-      city: 'Nairobi',
-      postalCode: '00100',
-      country: 'Kenya',
-    },
-    paymentUrl: `pwp.html?orderId=PM-2026-1040-715&amount=${usdToPi(1778).toFixed(7)}&usd=1778.00&gcv=${GCV_USD_PER_PI}&currency=PI&merchant=PI+MARKETPLACE`,
-    transactionRef: 'PI-TX-90241A7B',
-  },
-];
+export const INITIAL_ORDERS: Order[] = [];
