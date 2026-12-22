@@ -146,7 +146,18 @@ export function DashboardView({
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    onUpdateProfile(profileDraft);
+    const trimmed: UserProfile = {
+      ...profileDraft,
+      fullName: profileDraft.fullName.trim(),
+      email: profileDraft.email.trim(),
+      phone: profileDraft.phone.trim(),
+      walletAddress: profileDraft.walletAddress.trim(),
+      memberSince:
+        profileDraft.memberSince || new Date().toISOString().slice(0, 10),
+      tier: profileDraft.tier || 'Member',
+    };
+    setProfileDraft(trimmed);
+    onUpdateProfile(trimmed);
     setProfileSaved(true);
     window.setTimeout(() => setProfileSaved(false), 2200);
   };
@@ -302,7 +313,9 @@ export function DashboardView({
               <span>My Dashboard</span>
             </h1>
             <p className="mt-1 text-sm text-white/80">
-              {profile.fullName} · {profile.tier}
+              {profile.fullName.trim()
+                ? `${profile.fullName.trim()} · ${profile.tier || 'Member'}`
+                : 'Manage your orders, wishlist, addresses, and profile'}
             </p>
           </div>
           <p className="font-mono text-xs tabular-nums text-[#F4A623]">
@@ -682,6 +695,7 @@ export function DashboardView({
       {activeTab === 'profile' && (
         <form
           onSubmit={handleSaveProfile}
+          autoComplete="off"
           className="mt-5 max-w-xl space-y-4 rounded-xl border border-[#E4DDEF] bg-white p-6"
         >
           <h2 className="font-display text-base font-bold text-[#1A1426]">
@@ -693,7 +707,10 @@ export function DashboardView({
             </label>
             <input
               id="prof-name"
+              name="pm-profile-name"
               type="text"
+              autoComplete="off"
+              placeholder="Your full name"
               value={profileDraft.fullName}
               onChange={(e) =>
                 setProfileDraft((p) => ({ ...p, fullName: e.target.value }))
@@ -708,7 +725,10 @@ export function DashboardView({
               </label>
               <input
                 id="prof-email"
+                name="pm-profile-email"
                 type="email"
+                autoComplete="off"
+                placeholder="you@example.com"
                 value={profileDraft.email}
                 onChange={(e) =>
                   setProfileDraft((p) => ({ ...p, email: e.target.value }))
@@ -722,7 +742,10 @@ export function DashboardView({
               </label>
               <input
                 id="prof-phone"
+                name="pm-profile-phone"
                 type="tel"
+                autoComplete="off"
+                placeholder="Your phone number"
                 value={profileDraft.phone}
                 onChange={(e) =>
                   setProfileDraft((p) => ({ ...p, phone: e.target.value }))
@@ -737,7 +760,10 @@ export function DashboardView({
             </label>
             <input
               id="prof-wallet"
+              name="pm-profile-wallet"
               type="text"
+              autoComplete="off"
+              placeholder="Your public Pi wallet address"
               value={profileDraft.walletAddress}
               onChange={(e) =>
                 setProfileDraft((p) => ({ ...p, walletAddress: e.target.value }))

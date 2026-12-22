@@ -1624,12 +1624,12 @@ export const PRODUCTS: Product[] = [...CORE_PRODUCTS, ...EXTENDED_PRODUCTS].map(
 );
 
 export const INITIAL_USER_PROFILE: UserProfile = {
-  fullName: 'Michael Pioneer',
-  email: 'pioneer@pimarketplace.example',
-  phone: '+254 700 123 456',
-  walletAddress: 'GCVP...7X9K',
-  memberSince: '2025-03-14',
-  tier: 'Verified Pioneer',
+  fullName: '',
+  email: '',
+  phone: '',
+  walletAddress: '',
+  memberSince: '',
+  tier: 'Member',
 };
 
 export const INITIAL_ADDRESSES: ShippingAddress[] = [];

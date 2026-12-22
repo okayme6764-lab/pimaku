@@ -51,7 +51,7 @@ export default function App() {
     INITIAL_ADDRESSES,
   );
   const [profile, setProfile] = useLocalStorage<UserProfile>(
-    'pm_profile_v1',
+    'pm_profile_v2',
     INITIAL_USER_PROFILE,
   );
 
