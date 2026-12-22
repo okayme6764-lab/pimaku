@@ -1,4 +1,5 @@
 import { GCV_USD_PER_PI, formatUsd } from '../utils/gcv';
+import { CustomerCareLinks } from './CustomerCareLinks';
 import { PiLogo } from './PiLogo';
 
 interface HowPiPaysSectionProps {
@@ -9,7 +10,7 @@ const STEPS = [
   {
     number: '1',
     title: 'Pick your products',
-    body: `Browse all 300+ products priced in Pi at GCV (1 π = ${formatUsd(GCV_USD_PER_PI)}).`,
+    body: `Browse curated products priced in Pi at GCV (1 π = ${formatUsd(GCV_USD_PER_PI)}).`,
   },
   {
     number: '2',
@@ -59,6 +60,10 @@ export function HowPiPaysSection({ onOpenDashboard }: HowPiPaysSectionProps) {
               </div>
             </div>
           ))}
+        </div>
+        <div className="mt-5 flex items-center gap-3 border-t border-[#E4DDEF] pt-4 text-xs text-[#5E5470]">
+          <span className="font-semibold text-[#1A1426]">Customer Care:</span>
+          <CustomerCareLinks variant="light" />
         </div>
       </div>
     </section>

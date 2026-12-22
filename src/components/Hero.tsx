@@ -5,7 +5,6 @@ import { GCV_USD_PER_PI, formatUsd } from '../utils/gcv';
 import { PiLogo } from './PiLogo';
 
 interface HeroProps {
-  totalProducts: number;
   selectedCategory: CategoryId;
   onSelectCategory: (category: CategoryId) => void;
   onExploreCatalog: () => void;
@@ -13,7 +12,6 @@ interface HeroProps {
 }
 
 export function Hero({
-  totalProducts,
   selectedCategory,
   onSelectCategory,
   onExploreCatalog,
@@ -61,15 +59,33 @@ export function Hero({
             <div className="relative z-10 flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
               <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#F4A623]">
                 <PiLogo size={20} variant="gold" />
-                <span>GCV Benchmark · 1 π = {formatUsd(GCV_USD_PER_PI)}</span>
+                <span>Global Consensus Value · 1 π = {formatUsd(GCV_USD_PER_PI)}</span>
               </p>
-              <h1 className="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-                Shop {totalProducts}+ products easily with Pi.
+              <h1 className="mt-2.5 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-[2.15rem]">
+                Shop <span className="text-[#F4A623]">real-world products</span> at full GCV value.
               </h1>
-              <p className="mt-2 max-w-md text-sm text-white/85">
-                Pick what you want, add to cart, and pay smoothly in Pi. Free global
-                shipping on orders over $500.
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/90 sm:text-[15px]">
+                Upgrade your tech, home, and wardrobe using Pi — from flagship smartphones,
+                laptops, and solar power stations to smart appliances and watches, with
+                transparent Pi pricing and instant checkout.
               </p>
+              <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-white/85">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F4A623]" aria-hidden="true" />
+                  <dt className="sr-only">Catalog</dt>
+                  <dd>8 Curated Categories</dd>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F4A623]" aria-hidden="true" />
+                  <dt className="sr-only">Shipping</dt>
+                  <dd>Free Global Shipping $500+</dd>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F4A623]" aria-hidden="true" />
+                  <dt className="sr-only">Checkout</dt>
+                  <dd>Instant Pi Settlement</dd>
+                </div>
+              </dl>
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"

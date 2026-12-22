@@ -261,7 +261,6 @@ export default function App() {
       {activeView === 'storefront' ? (
         <main className="flex-1">
           <Hero
-            totalProducts={PRODUCTS.length}
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
             onExploreCatalog={() => scrollToSection('catalog')}
