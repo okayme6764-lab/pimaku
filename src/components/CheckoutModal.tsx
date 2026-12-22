@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  AlertCircle,
   CheckCircle2,
   ExternalLink,
   X,
@@ -15,7 +14,6 @@ import {
   formatPiExact,
   formatUsd,
   generateOrderId,
-  getCenteredPopupFeatures,
   validateCheckoutForm,
   type CheckoutFormValues,
   type CheckoutValidationErrors,
@@ -31,6 +29,7 @@ interface CheckoutModalProps {
   activePendingOrder: Order | null;
   onClose: () => void;
   onCreateOrder: (order: Order) => void;
+  onOpenPaymentPopup: (url: string) => void;
   onConfirmOrderPayment: (orderId: string, txRef?: string) => void;
   onOpenDashboardOrders: () => void;
 }
@@ -44,12 +43,12 @@ export function CheckoutModal({
   activePendingOrder,
   onClose,
   onCreateOrder,
+  onOpenPaymentPopup,
   onConfirmOrderPayment,
   onOpenDashboardOrders,
 }: CheckoutModalProps) {
   const [form, setForm] = useState<CheckoutFormValues>({ ...EMPTY_CHECKOUT_FORM });
   const [errors, setErrors] = useState<CheckoutValidationErrors>({});
-  const [popupBlocked, setPopupBlocked] = useState(false);
   const [manualTxRef, setManualTxRef] = useState('');
 
   useEffect(() => {
@@ -64,7 +63,6 @@ export function CheckoutModal({
   useEffect(() => {
     if (open && !activePendingOrder) {
       setForm({ ...EMPTY_CHECKOUT_FORM });
-      setPopupBlocked(false);
       setManualTxRef('');
       setErrors({});
     }
@@ -88,21 +86,7 @@ export function CheckoutModal({
   };
 
   const launchPopupWindow = (url: string) => {
-    const popup = window.open(
-      url,
-      'PiMarketplacePayment',
-      getCenteredPopupFeatures(540, 740),
-    );
-    if (!popup || popup.closed || typeof popup.closed === 'undefined') {
-      setPopupBlocked(true);
-    } else {
-      setPopupBlocked(false);
-      try {
-        popup.focus();
-      } catch {
-        // Ignore cross-origin focus error
-      }
-    }
+    onOpenPaymentPopup(url);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -254,16 +238,6 @@ export function CheckoutModal({
                 </p>
               </div>
             </div>
-
-            {popupBlocked && activePendingOrder.status !== 'paid' && (
-              <div className="mt-5 flex items-start gap-3 rounded-lg border border-[#F4A623]/60 bg-[#FFF7E6] p-4 text-sm text-[#8A5404]">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <p>
-                  Your browser blocked the payment popup window. Please click{' '}
-                  <strong>Re-open Payment Window</strong> below.
-                </p>
-              </div>
-            )}
 
             <dl className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#E4DDEF] bg-[#F5F2F9] p-4 text-xs sm:grid-cols-4">
               <div>

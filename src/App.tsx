@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HowPiPaysSection } from './components/HowPiPaysSection';
+import { PaymentPopupModal } from './components/PaymentPopupModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import {
   INITIAL_ADDRESSES,
@@ -39,6 +40,7 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [activePendingOrderId, setActivePendingOrderId] = useState<string | null>(null);
+  const [paymentPopupUrl, setPaymentPopupUrl] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const [cart, setCart] = useLocalStorage<CartItem[]>('pm_cart_v1', []);
@@ -85,6 +87,8 @@ export default function App() {
           ),
         );
         showToast(`Payment confirmed for order ${data.orderId}.`);
+      } else if (data.type === 'PI_PAYMENT_CLOSE') {
+        setPaymentPopupUrl(null);
       }
     };
     window.addEventListener('message', handleMessage);
@@ -308,6 +312,7 @@ export default function App() {
             profile={profile}
             onTabChange={setDashboardTab}
             onBackToStore={() => handleNavigate('storefront', 'top')}
+            onOpenPaymentPopup={(url) => setPaymentPopupUrl(url)}
             onConfirmPayment={(id) => handleConfirmPayment(id)}
             onCancelOrder={handleCancelOrder}
             onAddToCart={(product) => handleAddToCart(product)}
@@ -362,6 +367,7 @@ export default function App() {
           setActivePendingOrderId(null);
         }}
         onCreateOrder={handleCreateOrder}
+        onOpenPaymentPopup={(url) => setPaymentPopupUrl(url)}
         onConfirmOrderPayment={handleConfirmPayment}
         onOpenDashboardOrders={() => {
           setCheckoutOpen(false);
@@ -369,6 +375,11 @@ export default function App() {
           setDashboardTab('orders');
           handleNavigate('dashboard');
         }}
+      />
+
+      <PaymentPopupModal
+        url={paymentPopupUrl}
+        onClose={() => setPaymentPopupUrl(null)}
       />
 
       {/* Lightweight toast notification */}

@@ -19,7 +19,6 @@ import {
   formatPi,
   formatPiExact,
   formatUsd,
-  getCenteredPopupFeatures,
   usdToPi,
 } from '../utils/gcv';
 import { ProductVisual } from './ProductVisual';
@@ -34,6 +33,7 @@ interface DashboardViewProps {
   profile: UserProfile;
   onTabChange: (tab: DashboardTab) => void;
   onBackToStore: () => void;
+  onOpenPaymentPopup: (url: string) => void;
   onConfirmPayment: (orderId: string) => void;
   onCancelOrder: (orderId: string) => void;
   onAddToCart: (product: Product) => void;
@@ -62,6 +62,7 @@ export function DashboardView({
   profile,
   onTabChange,
   onBackToStore,
+  onOpenPaymentPopup,
   onConfirmPayment,
   onCancelOrder,
   onAddToCart,
@@ -103,18 +104,7 @@ export function DashboardView({
       : orders.filter((o) => o.status === orderFilter);
 
   const openPiPaymentPopup = (url: string) => {
-    const popup = window.open(
-      url,
-      'PiMarketplacePayment',
-      getCenteredPopupFeatures(540, 740),
-    );
-    if (popup) {
-      try {
-        popup.focus();
-      } catch {
-        // Ignore cross-origin focus error
-      }
-    }
+    onOpenPaymentPopup(url);
   };
 
   const handleCreateAddress = (e: React.FormEvent) => {
